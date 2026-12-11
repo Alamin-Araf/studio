@@ -51,58 +51,52 @@ button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within
 .lgf{width:96px;height:96px;border-radius:50%;background:var(--acc);color:var(--on);font:700 28px/96px Sora,sans-serif;margin:0 auto 12px}
 .pv{display:grid;gap:12px;justify-items:center}.pv canvas{max-width:100%;height:auto;border:1px solid var(--line);background:#fff}
 #idp canvas,#dcp canvas,#cvout canvas{width:100%;max-width:480px}.jr{padding:6px 0;border-top:1px solid var(--line);justify-content:space-between}
+.steps{display:flex;align-items:center;margin:4px 0 14px}.steps i{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:14px;color:var(--mut);background:var(--card)}
+.steps i.on{border-color:var(--acc);color:var(--acc);font-weight:700}.steps i.dn{background:#16a34a;border-color:#16a34a;color:#fff}.steps u{flex:1;height:2px;background:var(--line);margin:0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{text-align:left;padding:12px;border-radius:12px;border:2px solid var(--line)}.mode small{display:block;color:var(--mut);font-size:12px}.mode.on{border-color:var(--acc);background:var(--acc2)}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.thumbs canvas,.th canvas{border:1px solid var(--line);border-radius:4px}
+.tb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:10px}.tb button{padding:8px 2px;font-size:12px;line-height:1.3}
+.panel label.s{display:grid;grid-template-columns:76px 1fr;align-items:center;font-size:13px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px;border-radius:10px;margin-bottom:10px}.ch{min-width:44px}
+.ic{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;gap:8px}.ic.act{border:2px solid var(--acc);background:var(--acc2)}
+.ir{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ir>button:last-child:not(.st button){margin-left:auto}.st{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;overflow:hidden}.st button{border:0;border-radius:0;padding:8px 14px}.st b{min-width:34px;text-align:center}
+.th{display:inline-block;min-width:40px;min-height:60px}.th.wait{background:var(--line);opacity:.5;border-radius:4px;width:48px;height:64px}
+#bb{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center}
+#bb button{padding:12px 18px}#bb button:disabled{opacity:.5}.pb{height:8px;background:var(--line);border-radius:6px;margin-top:6px;overflow:hidden}#bpf{height:100%;width:0;background:var(--acc);transition:width .3s}
+.tab.hid #bb{display:none}#pa{display:none}@page{margin:0}@media print{main,#bb{display:none!important}#pa{display:block}#pa img{display:block;page-break-after:always}}
 </style></head><body><main>
 <div style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="Alamin Design &amp; Development" style="height:48px;width:auto" onerror="this.remove()"><h1>ফটো স্টুডিও টুলস</h1></div>
 <p class="sub">দোকানের সব কাজ এক জায়গায় · মোবাইলে চলে · ছবি কোথাও আপলোড হয় না, সব আপনার ফোনেই থাকে।</p>
 <div class="nav" role="tablist"></div>
 
-<section class="tab" id="t-pp"><label class="drop" id="drop" tabindex="-1">Tap to choose photos, or drop them here
-<small>One photo or many at once. Faces are centered and straightened automatically.</small>
-<input type="file" id="file" accept="image/*" multiple></label>
-<p class="note" id="fdnote"></p>
-
-<div class="panel" id="opts">
-<h2>Sheet settings</h2>
-<div class="row">
-<span>Background</span>
-<span class="row" id="sws" style="gap:8px"></span>
-<input type="color" id="bgc" value="#ffffff" aria-label="Custom background color">
-<label><input type="checkbox" id="rm"> Replace background</label>
-<label>Strength <input type="range" id="tol" min="15" max="110" value="48"></label>
+<section class="tab" id="t-pp" style="padding-bottom:84px">
+<div class="steps" id="stp"><i>1</i><u></u><i>2</i><u></u><i>3</i></div>
+<div id="s1" class="panel">
+<h2>ফাইল</h2><p class="note">যে ছবি প্রিন্ট করতে হবে সেটা দিন — নিচে থাম্বনেইলে দেখে নিন ঠিক ফাইলটাই কি না</p>
+<div class="two"><button class="mode on" data-m="s"><b>একক ছবি</b><small>প্রতিজনের আলাদা পাসপোর্ট ছবি</small></button><button class="mode" data-m="j"><b>যৌথ ছবি</b><small>দুজন এক ফ্রেমে (১.৯″ × ১.৫″)</small></button></div>
+<details style="margin:10px 0"><summary style="cursor:pointer;color:var(--acc)">অন্য মাপ / কাগজ</summary><div class="row" style="margin-top:8px">
+<label>ছবির মাপ <select id="szs"><option value="40,50">৪০×৫০ মিমি (বাংলাদেশ)</option><option value="38.1,48.3">৩৮.১×৪৮.৩ মিমি (১.৫″×১.৯″)</option><option value="35,45">৩৫×৪৫ মিমি</option><option value="50,40">৫০×৪০ মিমি (আড়াআড়ি)</option></select></label>
+<label>কাগজ <select id="pps"><option value="210,297">A4</option><option value="102,152">৪×৬ ইঞ্চি ফটো পেপার</option><option value="216,279">Letter</option></select></label></div></details>
+<label class="drop" id="drop" tabindex="-1">ছবি বেছে নিন<small>ক্লিক করুন বা টেনে এনে ছাড়ুন · একাধিক দেওয়া যাবে · JPG, PNG</small><input type="file" id="file" accept="image/*" multiple></label>
+<p class="note" id="cnt" style="margin:8px 0 0"></p><div class="thumbs" id="thumbs"></div>
 </div>
-<div class="row" style="margin-top:10px">
-<label>Size <select id="ori"><option value="p">40 × 50 mm (portrait)</option><option value="l">50 × 40 mm (landscape)</option></select></label>
-<label><input type="checkbox" id="st" checked> Straighten tilted faces</label>
-<label><input type="checkbox" id="gd" checked> Cut guides</label>
-<label>Gap <input type="number" id="gap" min="0" max="10" value="2"> mm</label>
+<div id="s2" class="hid">
+<div class="tb" id="tb"><button data-t="crop">✂️<br>ক্রপ</button><button data-t="sel">🖌️<br>সিলেকশন</button><button data-t="col">🎨<br>রং/আলো</button><button data-t="head">📐<br>মাথা সোজা</button><button data-t="reset">↺<br>আগের মতো</button></div>
+<div class="panel hid" id="ed"><div class="row" style="align-items:flex-start"><canvas id="epv" style="width:110px;height:auto;border:1px solid var(--line)"></canvas><div style="flex:1;min-width:200px">
+<div data-p="crop" class="hid"><label class="s">জুম<input type="range" id="ez" min=".6" max="1.8" step=".01"></label><label class="s">ডান-বাম<input type="range" id="ex" min="-.3" max=".3" step=".005"></label><label class="s">উপর-নিচ<input type="range" id="ey" min="-.3" max=".3" step=".005"></label></div>
+<div data-p="sel" class="hid"><label><input type="checkbox" id="erm"> ব্যাকগ্রাউন্ড বদলান</label><label class="s">মাত্রা<input type="range" id="etol" min="15" max="110"></label><p class="note">সমতল দেয়ালের সামনে তোলা ছবিতে সবচেয়ে ভালো কাজ করে।</p></div>
+<div data-p="col" class="hid"><div class="row" id="sws"><input type="color" id="ebg" value="#ffffff" aria-label="নিজের রং"></div><label class="s">আলো<input type="range" id="ebr" min=".7" max="1.4" step=".01"></label><label class="s">কনট্রাস্ট<input type="range" id="ect" min=".7" max="1.5" step=".01"></label></div>
+<div data-p="head" class="hid"><label><input type="checkbox" id="est"> মাথা নিজে থেকে সোজা করুন</label><label class="s">কাত<input type="range" id="etl" min="-15" max="15" step=".5"></label></div>
+<button id="eall" style="margin-top:8px">সব ছবিতে প্রয়োগ</button></div></div></div>
+<div class="panel" style="margin-top:12px"><h2 id="lh"></h2>
+<div class="chips" id="chips"><span>সব ছবিতে পাসপোর্ট</span><button class="ch" data-n="2">2</button><button class="ch" data-n="4">4</button><button class="ch" data-n="6">6</button><button class="ch" data-n="8">8</button><button id="allst">+ সবার স্ট্যাম্প</button></div>
+<div id="lst"></div></div>
 </div>
-<p class="note" style="margin:8px 0 0">Background replacement works best on a plain wall or sheet behind the person.</p>
-</div>
-
-<div class="panel hid" id="tools">
-<h2>Photos</h2>
-<div class="row">
-<label>Copies for all <input type="number" id="qall" min="1" max="60" value="6"></label>
-<button id="qbtn">Apply</button>
-<button id="pair">Pair 2 selected</button>
-<button id="apair">Auto-pair all</button>
-<button id="clear">Clear all</button>
-</div>
-<p class="note" style="margin:8px 0 0">Pair puts two different people side by side as one double photo.</p>
-</div>
-
-<div id="cards"></div>
-
-<div class="panel hid" id="out" style="margin-top:12px">
-<h2>A4 sheets</h2>
-<p class="note" id="sum"></p>
-<div class="row" style="margin-bottom:12px">
-<button class="p" id="dpdf">Download PDF</button>
-<button id="djpg">Download JPG</button>
-<span class="note" id="dnote"></span>
-</div>
-<div id="pages"></div>
-</div>
+<div id="s3" class="hid"><div class="panel"><h2>পাসপোর্ট ছবির শিট</h2>
+<div class="row" style="margin-bottom:10px"><button id="sed">✏️ এডিট</button><button id="sj">🖼️ JPG</button><button id="sp">📄 PDF</button><button class="p" id="spr">🖨️ প্রিন্ট</button></div>
+<p class="note" id="sinfo"></p><p class="note">প্রিন্টের সময় "Actual size / 100%" বেছে নিন, নইলে ছবির মাপ বদলে যাবে। ভালো মানের জন্য JPG বা PDF নামিয়ে প্রিন্ট করুন।</p></div>
+<div class="pv" id="sheet" style="margin-top:12px"></div></div>
+<div id="bb"><div style="flex:1;min-width:0"><div id="bl"></div><div class="pb hid" id="bpr"><div id="bpf"></div></div></div><button class="p" id="bt"></button></div>
 </section>
 <section class="tab hid" id="t-id"><div class="panel"><h2>আইডি কার্ড (সামনে-পিছনে এক A4 পাতায়)</h2>
 <div class="row"><label>সামনে <input type="file" id="idf" accept="image/*" style="display:block"></label><label>পিছনে <input type="file" id="idb" accept="image/*" style="display:block"></label></div>
@@ -134,139 +128,105 @@ button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within
 <p class="note">হিসাব শুধু এই ফোন/ব্রাউজারে থাকে। ব্রাউজারের ডাটা মুছলে হারাবে, তাই মাঝে মাঝে CSV নিয়ে রাখুন।</p>
 <p><b id="jt"></b> <button id="jcsv">CSV</button></p><div id="jl"></div></div></section>
 </main>
+<div id="pa"></div>
 <script>
 const $=s=>document.querySelector(s),PX=300/25.4,AW=Math.round(210*PX),AH=Math.round(297*PX);
-const S={items:[],bg:'#ffffff',rm:false,tol:48,ori:'p',st:true,gd:true,gap:2};
+const S={mode:'s',sz:[40,50],pp:[210,297],step:1,files:[],items:[],act:0};
+const STAMP=[25,30],FJ=[48.3,38.1],mmp=v=>Math.round(v*PX);
 let fd=null;try{fd=new FaceDetector({fastMode:false,maxDetectedFaces:1})}catch(e){}
-$('#fdnote').textContent=fd?'':'Auto face detection isn’t available in this browser, so photos start centered. Use the zoom and move sliders on each photo. (Chrome on Android and desktop usually supports detection.)';
-let pages=[],dl=null;
-const tsz=()=>{const a=Math.round(40*PX),b=Math.round(50*PX);return S.ori==='p'?[a,b]:[b,a]};
-
-// swatches
-[['#ffffff','White'],['#d9ecff','Light blue'],['#e8e8e8','Grey'],['#f4c7c3','Pink']].forEach(([c,n])=>{
- const b=document.createElement('button');b.className='sw'+(c==='#ffffff'?' on':'');b.style.background=c;b.title=n;b.setAttribute('aria-label',n);
- b.onclick=()=>setBg(c);$('#sws').append(b)});
-function setBg(c){S.bg=c;$('#bgc').value=c;document.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.style.background&&rgb2hex(s.style.background)===c));refresh()}
-function rgb2hex(s){const m=s.match(/\d+/g);return m?'#'+m.slice(0,3).map(v=>(+v).toString(16).padStart(2,'0')).join(''):s}
-$('#bgc').oninput=e=>setBg(e.target.value);
-$('#rm').onchange=e=>{S.rm=e.target.checked;refresh()};
-$('#tol').oninput=e=>{S.tol=+e.target.value;if(S.rm)refresh()};
-$('#ori').onchange=e=>{S.ori=e.target.value;refresh()};
-$('#st').onchange=e=>{S.st=e.target.checked;refresh()};
-$('#gd').onchange=e=>{S.gd=e.target.checked;refresh()};
-$('#gap').oninput=e=>{S.gap=Math.max(0,Math.min(10,+e.target.value||0));refresh()};
-
-// files
-const drop=$('#drop');
-$('#file').onchange=e=>add([...e.target.files]);
+let pages=[],dl=null,busy=false;
+const tick=()=>new Promise(r=>setTimeout(r,15)),pcSize=()=>S.mode==='s'?S.sz:[FJ[0]/2,FJ[1]];
+function thumb(src,h=84){const c=document.createElement('canvas'),k=h/src.height;c.height=h;c.width=Math.round(src.width*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
+function go(n){S.step=n;['s1','s2','s3'].forEach((k,i)=>$('#'+k).classList.toggle('hid',i!==n-1));
+ document.querySelectorAll('#stp i').forEach((e,i)=>{e.className=i<n-1?'dn':i===n-1?'on':'';e.textContent=i<n-1?'✓':i+1});bar()}
+function bar(){const b=$('#bt'),pr=$('#bpr'),lb=$('#bl');pr.classList.add('hid');b.classList.remove('hid');
+ if(S.step===1){lb.textContent='পাসপোর্ট ছবি';b.textContent='ফাইল আপলোড করুন';b.disabled=!S.files.length}
+ else if(S.step===2){const n=S.items.filter(i=>i.state===2).length;
+  if(n===S.items.length){lb.textContent=n+'টি ছবি তৈরি';b.textContent='শিট তৈরি করুন';b.disabled=false}
+  else{b.classList.add('hid');pr.classList.remove('hid');lb.textContent='ছবি তৈরি হচ্ছে · '+S.items.length+'টার '+n+'টা তৈরি';$('#bpf').style.width=(n/S.items.length*100)+'%'}}
+ else{lb.textContent='শিট তৈরি হয়েছে';b.textContent='নতুন জব';b.disabled=false}}
+// step 1
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;document.querySelectorAll('.mode').forEach(z=>z.classList.toggle('on',z===b))});
+$('#szs').onchange=e=>S.sz=e.target.value.split(',').map(Number);$('#pps').onchange=e=>S.pp=e.target.value.split(',').map(Number);
+async function addFiles(fs){for(const f of [...fs].filter(f=>f.type.startsWith('image/'))){try{S.files.push(await createImageBitmap(f))}catch(e){}}
+ const t=$('#thumbs');t.textContent='';S.files.forEach(b=>t.append(thumb(b,64)));$('#cnt').textContent=S.files.length?S.files.length+'টি ছবি বাছাই হয়েছে':'';bar()}
+const drop=$('#drop');$('#file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 ['dragover','dragenter'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>add([...e.dataTransfer.files]));
-async function add(fs){
- fs=fs.filter(f=>f.type.startsWith('image/'));
- for(const f of fs){
-  try{const img=await createImageBitmap(f);const it={img,name:f.name,zoom:1,dx:0,dy:0,tilt:0,qty:+$('#qall').value||1,face:null,cut:null,cutTol:0,partner:null,pairedTo:null,sel:false};
-   await detect(it);S.items.push(it);mk(it)}catch(e){}
- }
- $('#file').value='';refresh();
-}
-async function detect(it){
- const w=it.img.width,h=it.img.height;let f=null;
- if(fd){try{const r=await fd.detect(it.img);if(r[0]){const b=r[0].boundingBox;f={cx:b.x+b.width/2,cy:b.y+b.height/2,h:b.height,ang:0,auto:true};
-  const eyes=(r[0].landmarks||[]).filter(l=>l.type==='eye').map(e=>{let x=0,y=0;e.locations.forEach(o=>{x+=o.x;y+=o.y});return{x:x/e.locations.length,y:y/e.locations.length}}).sort((a,b)=>a.x-b.x);
-  if(eyes.length>=2)f.ang=Math.atan2(eyes[eyes.length-1].y-eyes[0].y,eyes[eyes.length-1].x-eyes[0].x)}}catch(e){}}
- it.auto=!!f;it.face=f||{cx:w/2,cy:h*.42,h:Math.min(w,h)*.45,ang:0};
-}
-
-// background replacement (flood fill from the edges)
-function cutout(it){
- if(it.cut&&it.cutTol===S.tol)return;
- const k=Math.min(1,800/Math.max(it.img.width,it.img.height)),w=Math.round(it.img.width*k),h=Math.round(it.img.height*k);
- const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(it.img,0,0,w,h);
- const d=x.getImageData(0,0,w,h),p=d.data;let r=0,g=0,b=0,n=0;
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+$('#bt').onclick=()=>{if(S.step===1)start();else if(S.step===2)build();else{S.files=[];S.items=[];$('#thumbs').textContent='';$('#cnt').textContent='';go(1)}};
+// processing
+async function detect(it){const w=it.img.width,h=it.img.height;let f=null;
+ if(fd){try{const r=await fd.detect(it.img);if(r[0]){const b=r[0].boundingBox;f={cx:b.x+b.width/2,cy:b.y+b.height/2,h:b.height,ang:0};
+  const ey=(r[0].landmarks||[]).filter(l=>l.type==='eye').map(e=>{let x=0,y=0;e.locations.forEach(o=>{x+=o.x;y+=o.y});return{x:x/e.locations.length,y:y/e.locations.length}}).sort((a,b)=>a.x-b.x);
+  if(ey.length>=2)f.ang=Math.atan2(ey[ey.length-1].y-ey[0].y,ey[ey.length-1].x-ey[0].x)}}catch(e){}}
+ it.auto=!!f;it.face=f||{cx:w/2,cy:h*.42,h:Math.min(w,h)*.45,ang:0}}
+function cutout(it){if(it.cut&&it.cutTol===it.tol)return;
+ const k=Math.min(1,800/Math.max(it.img.width,it.img.height)),w=Math.round(it.img.width*k),h=Math.round(it.img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d');x.drawImage(it.img,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;let r=0,g=0,b=0,n=0;
  const add=(px,py)=>{const i=(py*w+px)*4;r+=p[i];g+=p[i+1];b+=p[i+2];n++};
  for(let i=0;i<w;i++)add(i,0);for(let j=0;j<h*.6;j++){add(0,j|0);add(w-1,j|0)}
- r/=n;g/=n;b/=n;const T=S.tol*S.tol,m=new Uint8Array(w*h),st=[];
- const ok=q=>{const i=q*4,dr=p[i]-r,dg=p[i+1]-g,db=p[i+2]-b;return dr*dr+dg*dg+db*db<T};
- const seed=q=>{if(!m[q]&&ok(q)){m[q]=1;st.push(q)}};
+ r/=n;g/=n;b/=n;const T=it.tol*it.tol,m=new Uint8Array(w*h),st=[];
+ const ok=q=>{const i=q*4,dr=p[i]-r,dg=p[i+1]-g,db=p[i+2]-b;return dr*dr+dg*dg+db*db<T},seed=q=>{if(!m[q]&&ok(q)){m[q]=1;st.push(q)}};
  for(let i=0;i<w;i++)seed(i);for(let j=0;j<h*.6;j++){seed((j|0)*w);seed((j|0)*w+w-1)}
  while(st.length){const q=st.pop(),qx=q%w;if(qx>0)seed(q-1);if(qx<w-1)seed(q+1);if(q>=w)seed(q-w);if(q<w*(h-1))seed(q+w)}
  for(let q=0;q<w*h;q++){const i=q*4+3;if(m[q])p[i]=0;else{const qx=q%w;if((qx>0&&m[q-1])||(qx<w-1&&m[q+1])||(q>=w&&m[q-w])||(q<w*(h-1)&&m[q+w]))p[i]=130}}
- x.putImageData(d,0,0);it.cut=c;it.cutTol=S.tol;
-}
-
-// drawing
-function drawTile(it,c){
- const[W,H]=tsz();c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=S.bg;x.fillRect(0,0,W,H);
- const f=it.face;if(!f)return;
- if(S.rm)cutout(it);
- const src=(S.rm&&it.cut)?it.cut:it.img,s=(H*.56/f.h)*it.zoom;
- x.save();x.translate(W/2+it.dx*W,H*.5+it.dy*H);
- x.rotate((S.st?-f.ang:0)+it.tilt*Math.PI/180);x.scale(s,s);x.translate(-f.cx,-f.cy);
- x.drawImage(src,0,0,it.img.width,it.img.height);x.restore();
-}
-function mk(it){
- const d=document.createElement('div');d.className='card';
- d.innerHTML='<canvas></canvas><div class="nm"></div><div class="warn hid"></div>'+
- '<div class="hide"><label class="s">Zoom<input type="range" data-k="zoom" min=".6" max="1.8" step=".01"></label>'+
- '<label class="s">Tilt<input type="range" data-k="tilt" min="-15" max="15" step=".5"></label>'+
- '<label class="s">Left/right<input type="range" data-k="dx" min="-.3" max=".3" step=".005"></label>'+
- '<label class="s">Up/down<input type="range" data-k="dy" min="-.3" max=".3" step=".005"></label></div>'+
- '<div class="bar"><label class="hide">Copies <input type="number" class="q" min="1" max="60"></label><label><input type="checkbox" class="sel"> Select</label></div>'+
- '<div class="bar"><button class="rs hide">Reset</button><button class="un hid">Unpair</button><button class="rm">Remove</button></div>';
- d.querySelector('.nm').textContent=it.name;
- const wn=d.querySelector('.warn');if(!it.auto&&fd){wn.textContent='Face not found — adjust by hand.';wn.classList.remove('hid')}
- d.querySelectorAll('[data-k]').forEach(r=>{r.value=it[r.dataset.k];r.oninput=()=>{it[r.dataset.k]=+r.value;refresh()}});
- const q=d.querySelector('.q');q.value=it.qty;q.oninput=()=>{it.qty=Math.max(1,Math.min(60,+q.value||1));refresh()};
- d.querySelector('.sel').onchange=e=>{it.sel=e.target.checked};
- d.querySelector('.rs').onclick=()=>{Object.assign(it,{zoom:1,dx:0,dy:0,tilt:0});d.querySelectorAll('[data-k]').forEach(r=>r.value=it[r.dataset.k]);refresh()};
- d.querySelector('.un').onclick=()=>{unpair(it);refresh()};
- d.querySelector('.rm').onclick=()=>{unpair(it);if(it.pairedTo)unpair(it.pairedTo);S.items=S.items.filter(o=>o!==it);d.remove();refresh()};
- it.el=d;$('#cards').append(d);
-}
-function unpair(a){if(a.partner){a.partner.pairedTo=null;a.partner=null}if(a.pairedTo){a.pairedTo.partner=null;a.pairedTo=null}}
-function pairUp(a,b){a.partner=b;b.pairedTo=a;a.sel=b.sel=false}
-$('#pair').onclick=()=>{const s=S.items.filter(i=>i.sel&&!i.partner&&!i.pairedTo);if(s.length!==2){alert('Tick exactly two unpaired photos first.');return}pairUp(s[0],s[1]);refresh()};
-$('#apair').onclick=()=>{const f=S.items.filter(i=>!i.partner&&!i.pairedTo);for(let i=0;i+1<f.length;i+=2)pairUp(f[i],f[i+1]);refresh()};
-$('#clear').onclick=()=>{S.items=[];$('#cards').textContent='';refresh()};
-$('#qbtn').onclick=()=>{const v=Math.max(1,Math.min(60,+$('#qall').value||1));S.items.forEach(i=>{i.qty=v;i.el.querySelector('.q').value=v});refresh()};
-
-let raf=0;function refresh(){cancelAnimationFrame(raf);raf=requestAnimationFrame(run)}
-function run(){
- const has=S.items.length>0;$('#tools').classList.toggle('hid',!has);$('#out').classList.toggle('hid',!has);
- S.items.forEach(it=>{
-  it.el.classList.toggle('ip',!!it.pairedTo);
-  it.el.querySelector('.nm').textContent=it.name+(it.partner?'  + '+it.partner.name:it.pairedTo?'  (paired)':'');
-  it.el.querySelector('.un').classList.toggle('hid',!(it.partner||it.pairedTo));
-  it.el.querySelector('.sel').checked=it.sel;
-  drawTile(it,it.el.querySelector('canvas'));
- });
- sheet();
-}
-function sheet(){
- const[W,H]=tsz(),M=Math.round(8*PX),G=Math.round(S.gap*PX),tiles=[];
- S.items.forEach(it=>{if(it.pairedTo)return;let c;
-  if(it.partner){c=document.createElement('canvas');c.width=W*2;c.height=H;const x=c.getContext('2d');x.drawImage(it.el.querySelector('canvas'),0,0);x.drawImage(it.partner.el.querySelector('canvas'),W,0)}
-  else c=it.el.querySelector('canvas');
-  for(let i=0;i<it.qty;i++)tiles.push(c)});
- const rows=[];let cur=[],rw=0;
- tiles.forEach(t=>{if(cur.length&&rw+G+t.width>AW-2*M){rows.push({t:cur,w:rw});cur=[];rw=0}rw+=(cur.length?G:0)+t.width;cur.push(t)});
- if(cur.length)rows.push({t:cur,w:rw});
- pages=[];let pg=null,y=0;
- rows.forEach(r=>{
-  if(!pg||y+H>AH-M){pg=document.createElement('canvas');pg.width=AW;pg.height=AH;const x=pg.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,AW,AH);pages.push(pg);y=M}
-  const x=pg.getContext('2d');let px=Math.round((AW-r.w)/2);
-  r.t.forEach(t=>{x.drawImage(t,px,y);if(S.gd){x.strokeStyle='#9aa4af';x.lineWidth=2;x.strokeRect(px-1,y-1,t.width+2,H+2)}px+=t.width+G});
-  y+=H+G});
- const box=$('#pages');box.textContent='';pages.forEach(p=>box.append(p));
- $('#sum').textContent=tiles.length+' photo'+(tiles.length===1?'':'s')+' on '+pages.length+' A4 sheet'+(pages.length===1?'':'s')+' (210×297 mm, print at 100% scale).';
-}
-
+ x.putImageData(d,0,0);it.cut=c;it.cutTol=it.tol}
+function drawItem(it,c,wm,hm){const W=mmp(wm),H=mmp(hm);c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=it.bg;x.fillRect(0,0,W,H);const f=it.face;if(!f)return;
+ if(it.rm)cutout(it);const src=it.rm&&it.cut?it.cut:it.img,s=(H*.56/f.h)*it.zoom;
+ x.save();x.filter='brightness('+it.br+') contrast('+it.ct+')';x.translate(W/2+it.dx*W,H*.5+it.dy*H);x.rotate((it.st?-f.ang:0)+it.tilt*Math.PI/180);x.scale(s,s);x.translate(-f.cx,-f.cy);x.drawImage(src,0,0,it.img.width,it.img.height);x.restore()}
+function renderItem(it){const[w,h]=pcSize();it.pc=it.pc||document.createElement('canvas');drawItem(it,it.pc,w,h)}
+function start(){S.items=S.files.map(img=>({img,q:2,sq:0,zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,face:null,cut:null,cutTol:-1,state:0,pc:null}));S.act=0;go(2);list();run()}
+async function run(){if(busy)return;busy=true;
+ for(const it of S.items){if(it.state===2)continue;it.state=1;list();bar();await tick();if(!it.face)await detect(it);renderItem(it);it.state=2;list();bar();await tick()}
+ busy=false;if(S.items.some(i=>i.state<2))run();else sync()}
+// list
+const cnt=()=>S.mode==='s'?S.items.reduce((a,i)=>a+i.q+i.sq,0):S.items.reduce((a,i,k)=>a+(k%2?0:i.q),0);
+function list(){const dn=S.items.filter(i=>i.state===2).length;
+ $('#lh').innerHTML='ছবি ('+S.items.length+') <span style="color:#16a34a">'+dn+'টা তৈরি</span> · <span style="color:#d97706">'+(S.items.length-dn)+'টা চলছে</span><span style="float:right;font-weight:400;font-size:13px">মোট '+cnt()+' কপি</span>';
+ $('#allst').classList.toggle('hid',S.mode!=='s');const L=$('#lst');L.textContent='';
+ S.items.forEach((it,i)=>{const d=document.createElement('div');d.className='ic'+(i===S.act?' act':'');d.dataset.i=i;
+  const stp=(a,b,v)=>'<span class="st"><button data-a="'+a+'">−</button><b>'+v+'</b><button data-a="'+b+'">+</button></span>';
+  d.innerHTML='<div class="ir"><span class="th"></span><span class="th"></span><b>ছবি '+(i+1)+'</b><span class="note">'+['অপেক্ষায়','তৈরি হচ্ছে','তৈরি ✓'][it.state]+'</span><button data-a="del" aria-label="মুছুন" style="margin-left:auto">✕</button></div>'+
+  '<div class="ir"><span>পাসপোর্ট</span>'+stp('m','p',it.q)+(S.mode==='s'?(it.sq?'<span>স্ট্যাম্প</span>'+stp('sm','sp',it.sq):'<button data-a="sp">+ স্ট্যাম্প</button>'):'')+'</div>';
+  const th=d.querySelectorAll('.th');th[0].append(thumb(it.img));if(it.state===2&&it.pc)th[1].append(thumb(it.pc));else th[1].classList.add('wait');L.append(d)})}
+$('#lst').onclick=e=>{const b=e.target.closest('button'),d=e.target.closest('.ic');if(!d)return;const i=+d.dataset.i,it=S.items[i];
+ if(b){const a=b.dataset.a;
+  if(a==='del'){S.items.splice(i,1);if(!S.items.length){S.files=[];$('#thumbs').textContent='';$('#cnt').textContent='';go(1);return}S.act=Math.min(S.act,S.items.length-1)}
+  else if(a==='m')it.q=Math.max(1,it.q-1);else if(a==='p')it.q=Math.min(60,it.q+1);else if(a==='sm')it.sq=Math.max(0,it.sq-1);else if(a==='sp')it.sq=it.sq?Math.min(60,it.sq+1):2}
+ else S.act=i;list();sync();bar()};
+document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{S.items.forEach(i=>i.q=+b.dataset.n);list()});
+$('#allst').onclick=()=>{S.items.forEach(i=>i.sq=2);list()};
+// editor
+const E={ez:'zoom',ex:'dx',ey:'dy',etol:'tol',ebr:'br',ect:'ct',etl:'tilt'};let er=0;
+function sync(){const it=S.items[S.act];if(!it)return;for(const k in E)$('#'+k).value=it[E[k]];$('#erm').checked=it.rm;$('#est').checked=it.st;$('#ebg').value=it.bg;prev()}
+function prev(){const it=S.items[S.act];if(!it||!it.pc)return;const p=$('#epv');p.width=it.pc.width;p.height=it.pc.height;p.getContext('2d').drawImage(it.pc,0,0)}
+function ed(){cancelAnimationFrame(er);er=requestAnimationFrame(()=>{const it=S.items[S.act];if(!it||!it.face)return;renderItem(it);prev();list()})}
+for(const k in E)$('#'+k).oninput=e=>{const it=S.items[S.act];if(!it)return;it[E[k]]=+e.target.value;ed()};
+$('#erm').onchange=e=>{S.items[S.act].rm=e.target.checked;ed()};$('#est').onchange=e=>{S.items[S.act].st=e.target.checked;ed()};$('#ebg').oninput=e=>{S.items[S.act].bg=e.target.value;ed()};
+[['#ffffff','সাদা'],['#d9ecff','হালকা নীল'],['#e8e8e8','ধূসর'],['#f4c7c3','গোলাপি']].forEach(([c,n])=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>{const it=S.items[S.act];if(it){it.bg=c;$('#ebg').value=c;ed()}};$('#sws').prepend(b)});
+document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{const it=S.items[S.act],t=b.dataset.t;if(!it)return;
+ if(t==='reset'){Object.assign(it,{zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,cutTol:-1});sync();ed();return}
+ $('#ed').classList.remove('hid');document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hid',p.dataset.p!==t));sync()});
+$('#eall').onclick=()=>{const a=S.items[S.act];S.items.forEach(it=>{if(it===a)return;['bg','br','ct','rm','tol','st'].forEach(k=>it[k]=a[k]);it.cutTol=-1;it.state=0});list();bar();run()};
+// sheet
+function tiles(){const T=[],mk=(c,w,h,n)=>{for(let i=0;i<n;i++)T.push({c,w,h})};
+ if(S.mode==='s'){S.items.forEach(it=>mk(it.pc,S.sz[0],S.sz[1],it.q));S.items.forEach(it=>{if(it.sq){const c=document.createElement('canvas');drawItem(it,c,STAMP[0],STAMP[1]);mk(c,STAMP[0],STAMP[1],it.sq)}})}
+ else for(let i=0;i<S.items.length;i+=2){const a=S.items[i],b=S.items[i+1],c=document.createElement('canvas');c.width=mmp(FJ[0]);c.height=mmp(FJ[1]);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(a.pc,0,0);if(b)x.drawImage(b.pc,a.pc.width,0);mk(c,FJ[0],FJ[1],a.q)}
+ return T}
+function pack(T,rot){const[PW,PH]=S.pp,g=2,m=6,pg=[],rows=[];let r={t:[],w:0,h:0};
+ T.forEach(t=>{const w=rot?t.h:t.w,h=rot?t.w:t.h;if(r.t.length&&r.w+g+w>PW-2*m){rows.push(r);r={t:[],w:0,h:0}}r.w+=(r.t.length?g:0)+w;r.h=Math.max(r.h,h);r.t.push({c:t.c,w,h})});
+ if(r.t.length)rows.push(r);let c=null,y=0;
+ rows.forEach(r=>{if(!c||y+r.h>PH-m){c=document.createElement('canvas');c.width=mmp(PW);c.height=mmp(PH);const z=c.getContext('2d');z.fillStyle='#fff';z.fillRect(0,0,c.width,c.height);pg.push(c);y=m}
+  const x=c.getContext('2d');let px=(PW-r.w)/2;
+  r.t.forEach(o=>{const X=mmp(px),Y=mmp(y);x.save();if(rot){x.translate(X,Y+mmp(o.h));x.rotate(-Math.PI/2);x.drawImage(o.c,0,0)}else x.drawImage(o.c,X,Y);x.restore();x.strokeStyle='#000';x.lineWidth=2;x.strokeRect(X,Y,mmp(o.w),mmp(o.h));px+=o.w+g});y+=r.h+g});return pg}
+function build(){const T=tiles(),A=pack(T,false),B=pack(T,true),rot=B.length<A.length;pages=rot?B:A;go(3);show($('#sheet'),pages);const[w,h]=S.mode==='s'?S.sz:FJ;
+ $('#sinfo').textContent='মোট '+T.length+' কপি · প্রতিটা '+(+w.toFixed(1))+'×'+(+h.toFixed(1))+' মিমি · '+pages.length+' পাতা'+(rot?' · '+T.length+'টা ঘোরানো':'')}
+$('#sed').onclick=()=>go(2);$('#sj').onclick=async()=>{for(let i=0;i<pages.length;i++)await jpgSave(pages[i],'passport-sheet-'+(i+1)+'.jpg')};$('#sp').onclick=()=>pdfSave(pages,'passport-sheet.pdf');
+$('#spr').onclick=()=>{const pa=$('#pa');pa.textContent='';pages.forEach(c=>{const im=new Image();im.src=c.toDataURL('image/jpeg',.92);im.style.width=(c.width/PX)+'mm';pa.append(im)});setTimeout(()=>print(),400)};
+go(1);
 // downloads
 dl={save:async({filename:f,data:d})=>{const a=document.createElement('a');a.href=URL.createObjectURL(d);a.download=f;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}};
 const toBlob=(c)=>new Promise(r=>c.toBlob(r,'image/jpeg',.95));
-$('#djpg').onclick=async()=>{if(!dl)return;try{for(let i=0;i<pages.length;i++)await dl.save({filename:'passport-a4-'+(i+1)+'.jpg',data:await toBlob(pages[i])})}catch(e){}};
-$('#dpdf').onclick=async()=>{if(!dl||!pages.length)return;try{await dl.save({filename:'passport-a4.pdf',data:await pdf()})}catch(e){}};
 async function pdf(pg=pages){
  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
  const push=d=>{const u=typeof d==='string'?enc.encode(d):d;parts.push(u);len+=u.length};
@@ -275,8 +235,8 @@ async function pdf(pg=pages){
  const N=pg.length,T=3+N*3;push('%PDF-1.4\n');
  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
  obj(2,()=>push('<< /Type /Pages /Count '+N+' /Kids ['+pg.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>'));
- pg.forEach((c,i)=>{const p=3+i*3,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
-  obj(p,()=>push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(p+1)+' 0 R >> >> /Contents '+(p+2)+' 0 R >>'));
+ pg.forEach((c,i)=>{const p=3+i*3,pw=(c.width*.24).toFixed(2),ph=(c.height*.24).toFixed(2),cs='q '+pw+' 0 0 '+ph+' 0 0 cm /Im0 Do Q';
+  obj(p,()=>push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pw+' '+ph+'] /Resources << /XObject << /Im0 '+(p+1)+' 0 R >> >> /Contents '+(p+2)+' 0 R >>'));
   obj(p+1,()=>{push('<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jp[i].length+' >>\nstream\n');push(jp[i]);push('\nendstream')});
   obj(p+2,()=>push('<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'))});
  const xr=len;push('xref\n0 '+T+'\n0000000000 65535 f \n');
