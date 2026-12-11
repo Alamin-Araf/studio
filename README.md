@@ -10,6 +10,9 @@ Open `index.html` in a browser, or host it free with GitHub Pages:
 2. Settings → Pages → Deploy from branch → `main` / root.
 3. Open `https://<username>.github.io/<repo>/`
 
+## AI
+Background removal and face alignment use Google MediaPipe models (Apache 2.0), loaded from a CDN the first time (about 20-30 MB, then cached by the browser). Internet is needed for the first load. If loading fails, the page falls back to a simple edge-based method.
+
 ## Notes
 - Face detection uses the browser `FaceDetector` API (Chrome). Elsewhere, photos start centered; use the sliders.
 - Background replacement is edge flood-fill: best on plain backgrounds.

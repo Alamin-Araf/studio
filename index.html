@@ -84,10 +84,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within
 <div class="tb" id="tb"><button data-t="crop">✂️<br>ক্রপ</button><button data-t="sel">🖌️<br>সিলেকশন</button><button data-t="col">🎨<br>রং/আলো</button><button data-t="head">📐<br>মাথা সোজা</button><button data-t="reset">↺<br>আগের মতো</button></div>
 <div class="panel hid" id="ed"><div class="row" style="align-items:flex-start"><canvas id="epv" style="width:110px;height:auto;border:1px solid var(--line)"></canvas><div style="flex:1;min-width:200px">
 <div data-p="crop" class="hid"><label class="s">জুম<input type="range" id="ez" min=".6" max="1.8" step=".01"></label><label class="s">ডান-বাম<input type="range" id="ex" min="-.3" max=".3" step=".005"></label><label class="s">উপর-নিচ<input type="range" id="ey" min="-.3" max=".3" step=".005"></label></div>
-<div data-p="sel" class="hid"><label><input type="checkbox" id="erm"> ব্যাকগ্রাউন্ড বদলান</label><label class="s">মাত্রা<input type="range" id="etol" min="15" max="110"></label><p class="note">সমতল দেয়ালের সামনে তোলা ছবিতে সবচেয়ে ভালো কাজ করে।</p></div>
-<div data-p="col" class="hid"><div class="row" id="sws"><input type="color" id="ebg" value="#ffffff" aria-label="নিজের রং"></div><label class="s">আলো<input type="range" id="ebr" min=".7" max="1.4" step=".01"></label><label class="s">কনট্রাস্ট<input type="range" id="ect" min=".7" max="1.5" step=".01"></label></div>
+<div data-p="sel" class="hid"><label><input type="checkbox" id="erm"> ব্যাকগ্রাউন্ড বদলান</label><label class="s">কিনারা<input type="range" id="etol" min=".3" max=".7" step=".01"></label><p class="note">AI ছবির মানুষ চিনে ব্যাকগ্রাউন্ড কাটে। চুলের কিনারায় সাদা দাগ থাকলে "কিনারা" একটু বাড়ান।</p></div>
+<div data-p="col" class="hid"><div class="row" id="sws"><input type="color" id="ebg" value="#ffffff" aria-label="নিজের রং"></div><label class="s">আলো<input type="range" id="ebr" min=".7" max="1.4" step=".01"></label><label class="s">কনট্রাস্ট<input type="range" id="ect" min=".7" max="1.5" step=".01"></label><label><input type="checkbox" id="eau"> অটো আলো ঠিক করুন</label><label class="s">শার্প<input type="range" id="esh" min="0" max="1" step=".05"></label><label class="s">ত্বক মসৃণ<input type="range" id="esm" min="0" max=".8" step=".05"></label></div>
 <div data-p="head" class="hid"><label><input type="checkbox" id="est"> মাথা নিজে থেকে সোজা করুন</label><label class="s">কাত<input type="range" id="etl" min="-15" max="15" step=".5"></label></div>
 <button id="eall" style="margin-top:8px">সব ছবিতে প্রয়োগ</button></div></div></div>
+<p class="note" id="ainote"></p>
 <div class="panel" style="margin-top:12px"><h2 id="lh"></h2>
 <div class="chips" id="chips"><span>সব ছবিতে পাসপোর্ট</span><button class="ch" data-n="2">2</button><button class="ch" data-n="4">4</button><button class="ch" data-n="6">6</button><button class="ch" data-n="8">8</button><button id="allst">+ সবার স্ট্যাম্প</button></div>
 <div id="lst"></div></div>
@@ -156,10 +157,10 @@ const drop=$('#drop');$('#file').onchange=e=>{addFiles(e.target.files);e.target.
 $('#bt').onclick=()=>{if(S.step===1)start();else if(S.step===2)build();else{S.files=[];S.items=[];$('#thumbs').textContent='';$('#cnt').textContent='';go(1)}};
 // processing
 async function detect(it){const w=it.img.width,h=it.img.height;let f=null;
- if(fd){try{const r=await fd.detect(it.img);if(r[0]){const b=r[0].boundingBox;f={cx:b.x+b.width/2,cy:b.y+b.height/2,h:b.height,ang:0};
+ if(fd){try{const r=await fd.detect(it.img);if(r[0]){const b=r[0].boundingBox;f={cx:b.x+b.width/2,cy:b.y+b.height*.32,h:b.height*1.45,ang:0};
   const ey=(r[0].landmarks||[]).filter(l=>l.type==='eye').map(e=>{let x=0,y=0;e.locations.forEach(o=>{x+=o.x;y+=o.y});return{x:x/e.locations.length,y:y/e.locations.length}}).sort((a,b)=>a.x-b.x);
   if(ey.length>=2)f.ang=Math.atan2(ey[ey.length-1].y-ey[0].y,ey[ey.length-1].x-ey[0].x)}}catch(e){}}
- it.auto=!!f;it.face=f||{cx:w/2,cy:h*.42,h:Math.min(w,h)*.45,ang:0}}
+ it.auto=!!f;it.face=f||{cx:w/2,cy:h*.42,h:Math.min(w,h)*.62,ang:0}}
 function cutout(it){if(it.cut&&it.cutTol===it.tol)return;
  const k=Math.min(1,800/Math.max(it.img.width,it.img.height)),w=Math.round(it.img.width*k),h=Math.round(it.img.height*k),c=document.createElement('canvas');c.width=w;c.height=h;
  const x=c.getContext('2d');x.drawImage(it.img,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data;let r=0,g=0,b=0,n=0;
@@ -171,13 +172,51 @@ function cutout(it){if(it.cut&&it.cutTol===it.tol)return;
  while(st.length){const q=st.pop(),qx=q%w;if(qx>0)seed(q-1);if(qx<w-1)seed(q+1);if(q>=w)seed(q-w);if(q<w*(h-1))seed(q+w)}
  for(let q=0;q<w*h;q++){const i=q*4+3;if(m[q])p[i]=0;else{const qx=q%w;if((qx>0&&m[q-1])||(qx<w-1&&m[q+1])||(q>=w&&m[q-w])||(q<w*(h-1)&&m[q+w]))p[i]=130}}
  x.putImageData(d,0,0);it.cut=c;it.cutTol=it.tol}
+let AI=null,AIerr=false;
+const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/',MD='https://storage.googleapis.com/mediapipe-models/';
+async function loadAI(){if(AI||AIerr)return AI;
+ try{const m=await import(V+'vision_bundle.mjs'),v=await m.FilesetResolver.forVisionTasks(V+'wasm');
+  const seg=await m.ImageSegmenter.createFromOptions(v,{baseOptions:{modelAssetPath:MD+'image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite'},runningMode:'IMAGE',outputConfidenceMasks:true,outputCategoryMask:false});
+  const lm=await m.FaceLandmarker.createFromOptions(v,{baseOptions:{modelAssetPath:MD+'face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:1});
+  AI={seg,lm}}catch(e){AIerr=true}return AI}
+function fitMask(o,W,H){if(o.w===W&&o.h===H)return o.a;const a=new Float32Array(W*H);for(let y=0;y<H;y++){const sy=Math.min(o.h-1,Math.floor(y*o.h/H));for(let x=0;x<W;x++)a[y*W+x]=o.a[sy*o.w+Math.min(o.w-1,Math.floor(x*o.w/W))]}return a}
+async function analyze(it){const ai=AI;if(!ai){await detect(it);return}
+ try{const k=Math.min(1,1024/Math.max(it.img.width,it.img.height)),W=Math.round(it.img.width*k),H=Math.round(it.img.height*k);
+  const base=document.createElement('canvas');base.width=W;base.height=H;base.getContext('2d').drawImage(it.img,0,0,W,H);
+  const seg=c=>{const r=ai.seg.segment(c),m=r.confidenceMasks[0],d=m.getAsFloat32Array(),o={w:m.width,h:m.height,a:new Float32Array(d.length)};for(let i=0;i<d.length;i++)o.a[i]=1-d[i];if(r.close)r.close();return o};
+  const A=fitMask(seg(base),W,H);
+  // second pass on the person's bounding box for a sharper mask
+  let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(A[y*W+x]>.5){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1>x0&&y1>y0){const px=Math.round((x1-x0)*.08),py=Math.round((y1-y0)*.08);x0=Math.max(0,x0-px);y0=Math.max(0,y0-py);x1=Math.min(W-1,x1+px);y1=Math.min(H-1,y1+py);
+   const cw=x1-x0+1,ch=y1-y0+1,cc=document.createElement('canvas');cc.width=cw;cc.height=ch;cc.getContext('2d').drawImage(base,x0,y0,cw,ch,0,0,cw,ch);
+   const B=fitMask(seg(cc),cw,ch);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)A[(y+y0)*W+x+x0]=B[y*cw+x]}
+  it.raw={w:W,h:H,a:A};
+  const r=ai.lm.detect(base),L=r.faceLandmarks&&r.faceLandmarks[0];
+  if(!L){await detect(it);return}
+  const P=i=>({x:L[i].x*W,y:L[i].y*H}),le=P(33),re=P(263),ch=P(152),fh=P(10),no=P(1),ang=Math.atan2(re.y-le.y,re.x-le.x);
+  const fw=Math.abs(re.x-le.x)*1.6,c0=Math.max(0,Math.round(no.x-fw/2)),c1=Math.min(W-1,Math.round(no.x+fw/2));let top=-1;
+  out:for(let y=0;y<H;y++)for(let x=c0;x<=c1;x++)if(A[y*W+x]>.5){top=y;break out}
+  if(top<0||top>fh.y)top=fh.y-(ch.y-fh.y)*.12;
+  it.face={cx:(le.x+re.x)/2/k,cy:(top+ch.y)/2/k,h:(ch.y-top)/k,ang};it.auto=true;
+  const bx=Math.max(0,no.x-fw/2),by=Math.max(0,fh.y),bw=Math.max(4,Math.min(W-bx,fw)),bh=Math.max(4,Math.min(H-by,ch.y-fh.y)),t=document.createElement('canvas');t.width=t.height=16;const q=t.getContext('2d');
+  q.drawImage(base,bx,by,bw,bh,0,0,16,16);const dd=q.getImageData(0,0,16,16).data;let l=0;for(let i=0;i<256;i++)l+=.3*dd[i*4]+.59*dd[i*4+1]+.11*dd[i*4+2];l/=256*255;
+  it.autoBr=Math.min(1.2,Math.max(.88,.5/Math.max(l,.05)))}catch(e){await detect(it)}}
+function buildCut(it){const r=it.raw;if(!r||(it.cut&&it.cutTol===it.edge))return;const c=document.createElement('canvas');c.width=r.w;c.height=r.h;const x=c.getContext('2d');x.drawImage(it.img,0,0,r.w,r.h);
+ const d=x.getImageData(0,0,r.w,r.h),p=d.data,lo=it.edge-.12,sp=.24;for(let i=0;i<r.a.length;i++){let a=(r.a[i]-lo)/sp;a=a<0?0:a>1?1:a;p[i*4+3]=a*a*(3-2*a)*255}
+ x.putImageData(d,0,0);it.cut=c;it.cutTol=it.edge}
+function sharpen(c,a){const w=c.width,h=c.height,x=c.getContext('2d'),d=x.getImageData(0,0,w,h),s=d.data,o=new Uint8ClampedArray(s);
+ for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const i=(y*w+X)*4;for(let k=0;k<3;k++)o[i+k]=s[i+k]*(1+4*a)-a*(s[i+k-4]+s[i+k+4]+s[i+k-w*4]+s[i+k+w*4])}
+ d.data.set(o);x.putImageData(d,0,0)}
 function drawItem(it,c,wm,hm){const W=mmp(wm),H=mmp(hm);c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle=it.bg;x.fillRect(0,0,W,H);const f=it.face;if(!f)return;
- if(it.rm)cutout(it);const src=it.rm&&it.cut?it.cut:it.img,s=(H*.56/f.h)*it.zoom;
- x.save();x.filter='brightness('+it.br+') contrast('+it.ct+')';x.translate(W/2+it.dx*W,H*.5+it.dy*H);x.rotate((it.st?-f.ang:0)+it.tilt*Math.PI/180);x.scale(s,s);x.translate(-f.cx,-f.cy);x.drawImage(src,0,0,it.img.width,it.img.height);x.restore()}
+ if(it.rm){if(it.raw)buildCut(it);else cutout(it)}const src=it.rm&&it.cut?it.cut:it.img,s=(H*.72/f.h)*it.zoom;
+ x.save();x.filter='brightness('+(it.br*(it.enh?it.autoBr:1))+') contrast('+it.ct*(it.enh?1.04:1)+')';x.translate(W/2+it.dx*W,H*.45+it.dy*H);x.rotate((it.st?-f.ang:0)+it.tilt*Math.PI/180);x.scale(s,s);x.translate(-f.cx,-f.cy);x.drawImage(src,0,0,it.img.width,it.img.height);x.restore();
+ if(it.sm>0){const t=document.createElement('canvas');t.width=W;t.height=H;const q=t.getContext('2d');q.filter='blur('+(W*.004)+'px)';q.drawImage(c,0,0);q.filter='none';q.globalCompositeOperation='destination-in';
+  const g=q.createRadialGradient(W/2,H*.45,W*.08,W/2,H*.45,W*.36);g.addColorStop(0,'rgba(0,0,0,'+it.sm+')');g.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=g;q.fillRect(0,0,W,H);x.drawImage(t,0,0)}
+ if(it.sh>0)sharpen(c,it.sh*.6)}
 function renderItem(it){const[w,h]=pcSize();it.pc=it.pc||document.createElement('canvas');drawItem(it,it.pc,w,h)}
-function start(){S.items=S.files.map(img=>({img,q:2,sq:0,zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,face:null,cut:null,cutTol:-1,state:0,pc:null}));S.act=0;go(2);list();run()}
-async function run(){if(busy)return;busy=true;
- for(const it of S.items){if(it.state===2)continue;it.state=1;list();bar();await tick();if(!it.face)await detect(it);renderItem(it);it.state=2;list();bar();await tick()}
+function start(){S.items=S.files.map(img=>({img,q:2,sq:0,zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,edge:.5,enh:true,sh:.4,sm:0,autoBr:1,raw:null,face:null,cut:null,cutTol:-1,state:0,pc:null}));S.act=0;go(2);list();run()}
+async function run(){if(busy)return;busy=true;if(!AI&&!AIerr)$('#ainote').textContent='প্রথমবার AI মডেল লোড হচ্ছে (২০–৩০ MB), একটু সময় লাগবে…';await loadAI();$('#ainote').textContent=AIerr?'AI মডেল লোড হয়নি (ইন্টারনেট লাগে)। সাধারণ পদ্ধতিতে কাজ হচ্ছে, মান কম হতে পারে।':'';
+ for(const it of S.items){if(it.state===2)continue;it.state=1;list();bar();await tick();if(!it.face)await analyze(it);renderItem(it);it.state=2;list();bar();await tick()}
  busy=false;if(S.items.some(i=>i.state<2))run();else sync()}
 // list
 const cnt=()=>S.mode==='s'?S.items.reduce((a,i)=>a+i.q+i.sq,0):S.items.reduce((a,i,k)=>a+(k%2?0:i.q),0);
@@ -197,17 +236,17 @@ $('#lst').onclick=e=>{const b=e.target.closest('button'),d=e.target.closest('.ic
 document.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{S.items.forEach(i=>i.q=+b.dataset.n);list()});
 $('#allst').onclick=()=>{S.items.forEach(i=>i.sq=2);list()};
 // editor
-const E={ez:'zoom',ex:'dx',ey:'dy',etol:'tol',ebr:'br',ect:'ct',etl:'tilt'};let er=0;
-function sync(){const it=S.items[S.act];if(!it)return;for(const k in E)$('#'+k).value=it[E[k]];$('#erm').checked=it.rm;$('#est').checked=it.st;$('#ebg').value=it.bg;prev()}
+const E={ez:'zoom',ex:'dx',ey:'dy',etol:'edge',ebr:'br',ect:'ct',etl:'tilt',esh:'sh',esm:'sm'};let er=0;
+function sync(){const it=S.items[S.act];if(!it)return;for(const k in E)$('#'+k).value=it[E[k]];$('#erm').checked=it.rm;$('#eau').checked=it.enh;$('#est').checked=it.st;$('#ebg').value=it.bg;prev()}
 function prev(){const it=S.items[S.act];if(!it||!it.pc)return;const p=$('#epv');p.width=it.pc.width;p.height=it.pc.height;p.getContext('2d').drawImage(it.pc,0,0)}
 function ed(){cancelAnimationFrame(er);er=requestAnimationFrame(()=>{const it=S.items[S.act];if(!it||!it.face)return;renderItem(it);prev();list()})}
 for(const k in E)$('#'+k).oninput=e=>{const it=S.items[S.act];if(!it)return;it[E[k]]=+e.target.value;ed()};
-$('#erm').onchange=e=>{S.items[S.act].rm=e.target.checked;ed()};$('#est').onchange=e=>{S.items[S.act].st=e.target.checked;ed()};$('#ebg').oninput=e=>{S.items[S.act].bg=e.target.value;ed()};
+$('#erm').onchange=e=>{S.items[S.act].rm=e.target.checked;ed()};$('#eau').onchange=e=>{S.items[S.act].enh=e.target.checked;ed()};$('#est').onchange=e=>{S.items[S.act].st=e.target.checked;ed()};$('#ebg').oninput=e=>{S.items[S.act].bg=e.target.value;ed()};
 [['#ffffff','সাদা'],['#d9ecff','হালকা নীল'],['#e8e8e8','ধূসর'],['#f4c7c3','গোলাপি']].forEach(([c,n])=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>{const it=S.items[S.act];if(it){it.bg=c;$('#ebg').value=c;ed()}};$('#sws').prepend(b)});
 document.querySelectorAll('#tb button').forEach(b=>b.onclick=()=>{const it=S.items[S.act],t=b.dataset.t;if(!it)return;
- if(t==='reset'){Object.assign(it,{zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,cutTol:-1});sync();ed();return}
+ if(t==='reset'){Object.assign(it,{zoom:1,dx:0,dy:0,tilt:0,br:1,ct:1,bg:'#ffffff',rm:true,tol:48,st:true,cutTol:-1,edge:.5,enh:true,sh:.4,sm:0});sync();ed();return}
  $('#ed').classList.remove('hid');document.querySelectorAll('[data-p]').forEach(p=>p.classList.toggle('hid',p.dataset.p!==t));sync()});
-$('#eall').onclick=()=>{const a=S.items[S.act];S.items.forEach(it=>{if(it===a)return;['bg','br','ct','rm','tol','st'].forEach(k=>it[k]=a[k]);it.cutTol=-1;it.state=0});list();bar();run()};
+$('#eall').onclick=()=>{const a=S.items[S.act];S.items.forEach(it=>{if(it===a)return;['bg','br','ct','rm','tol','st','edge','enh','sh','sm'].forEach(k=>it[k]=a[k]);it.cutTol=-1;it.state=0});list();bar();run()};
 // sheet
 function tiles(){const T=[],mk=(c,w,h,n)=>{for(let i=0;i<n;i++)T.push({c,w,h})};
  if(S.mode==='s'){S.items.forEach(it=>mk(it.pc,S.sz[0],S.sz[1],it.q));S.items.forEach(it=>{if(it.sq){const c=document.createElement('canvas');drawItem(it,c,STAMP[0],STAMP[1]);mk(c,STAMP[0],STAMP[1],it.sq)}})}
